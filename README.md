@@ -1,6 +1,6 @@
 # Renpho Health — Home Assistant Integration
 
-![icon](https://raw.githubusercontent.com/DiscountDarcy/ha-renpho-health/main/brand/icon.png)
+![icon](https://raw.githubusercontent.com/Teuflum/ha-renpho-health/main/brand/icon.png)
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 
@@ -9,6 +9,18 @@ Home Assistant custom component that fetches body composition data from the **Re
 > **Note:** This targets the **new Renpho Health app** (2024+). The old `renpho.qnclouds.com` API integrations no longer work with the Health app — this component uses the new `cloud.renpho.com` encrypted API.
 
 > **Disclaimer:** This integration was written by a Hermes-backed AI agent supervised by [DiscountDarcy](https://github.com/DiscountDarcy). This (small) project is an exercise in compliance with project guidelines. We welcome constructive feedback. Thank you!
+
+## Why this fork
+
+Upstream `DiscountDarcy/ha-renpho-health` cannot be installed through HACS or the Home Assistant Marketplace (HA 2026.11+), because `hacs.json` declared `"zip_release": true` with `"filename": "renpho_health.zip"`, while that release asset was a snapshot of the **whole repository**. Installers unpack a release asset into `custom_components/renpho_health/`, so the archive's `custom_components/renpho_health/manifest.json` ended up at
+`custom_components/renpho_health/custom_components/renpho_health/manifest.json` and every install failed with:
+
+```
+The installed content has no usable manifest.json where Home Assistant looks for it:
+[Errno 2] No such file or directory: '/config/custom_components/renpho_health/manifest.json'
+```
+
+This fork drops the `zip_release`/`filename` keys, so installers use the repository's own `custom_components/renpho_health/` layout, which is correct as-is. The integration code is unchanged; only packaging and installation docs differ. Credit for the integration itself goes to [DiscountDarcy](https://github.com/DiscountDarcy).
 
 ## Features
 
@@ -21,24 +33,32 @@ Home Assistant custom component that fetches body composition data from the **Re
 
 ## Installation
 
-### HACS (Recommended)
+### HACS
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=DiscountDarcy&repository=ha-renpho-health&category=integration)
-
-Or manually:
 1. In HACS, click **⋯** → **Custom repositories**
-2. Paste `https://github.com/DiscountDarcy/ha-renpho-health`
+2. Paste `https://github.com/Teuflum/ha-renpho-health`
 3. Category: **Integration**
 4. Click **Add** → find "Renpho Health" in HACS → **Download**
+5. Restart Home Assistant
+
+### Home Assistant Marketplace (HA 2026.11+)
+
+Add `https://github.com/Teuflum/ha-renpho-health` as a custom repository in **Settings** → **Devices & services** → **Marketplace** (⋯ menu), then install it from there.
 
 ### Manual
 
+Copy **only the integration folder** into `custom_components`. Never clone or unpack the repository straight into `custom_components/renpho_health` — that produces a nested `custom_components/` directory and Home Assistant then cannot find `manifest.json`.
+
 ```bash
-cd /config/custom_components
-git clone https://github.com/DiscountDarcy/ha-renpho-health.git renpho_health
+cd /tmp
+curl -L -o renpho.zip https://github.com/Teuflum/ha-renpho-health/archive/refs/heads/main.zip
+unzip -o renpho.zip
+rm -rf /config/custom_components/renpho_health
+mkdir -p /config/custom_components
+cp -r ha-renpho-health-main/custom_components/renpho_health /config/custom_components/
 ```
 
-Then restart Home Assistant.
+Afterwards `/config/custom_components/renpho_health/manifest.json` must exist directly — no other `custom_components` folder in between. Then restart Home Assistant.
 
 ## Setup
 
@@ -111,7 +131,7 @@ Increase the polling interval to 30+ minutes if this occurs.
 
 ### Still stuck?
 
-[Open an issue](https://github.com/DiscountDarcy/ha-renpho-health/issues) on GitHub. Include:
+[Open an issue](https://github.com/Teuflum/ha-renpho-health/issues) on GitHub. Include:
 - Your Home Assistant version
 - The integration version (visible in HACS or the manifest)
 - Any relevant log entries from **Settings → System → Logs** (search for "renpho")

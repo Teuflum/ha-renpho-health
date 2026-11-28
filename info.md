@@ -1,6 +1,6 @@
 # Renpho Health
 
-![icon](https://raw.githubusercontent.com/DiscountDarcy/ha-renpho-health/main/brand/icon.png)
+![icon](https://raw.githubusercontent.com/Teuflum/ha-renpho-health/main/brand/icon.png)
 
 Home Assistant custom integration for Renpho Health smart scales. Fetches body composition data from the **Renpho Health cloud API** and exposes it as sensor entities.
 
@@ -18,9 +18,9 @@ Home Assistant custom integration for Renpho Health smart scales. Fetches body c
 
 ## Quick Links
 
-- [Documentation](https://github.com/DiscountDarcy/ha-renpho-health)
-- [Issue Tracker](https://github.com/DiscountDarcy/ha-renpho-health/issues)
-- [Source Code](https://github.com/DiscountDarcy/ha-renpho-health)
+- [Documentation](https://github.com/Teuflum/ha-renpho-health)
+- [Issue Tracker](https://github.com/Teuflum/ha-renpho-health/issues)
+- [Source Code](https://github.com/Teuflum/ha-renpho-health)
 
 ## Requirements
 
@@ -35,7 +35,7 @@ Home Assistant custom integration for Renpho Health smart scales. Fetches body c
 
 **Rate limited?** Increase the polling interval to 30+ minutes. Very short intervals (5 min) with multiple users can trigger Renpho's rate limits.
 
-**Other issues?** [Open a GitHub issue](https://github.com/DiscountDarcy/ha-renpho-health/issues).
+**Other issues?** [Open a GitHub issue](https://github.com/Teuflum/ha-renpho-health/issues).
 
 ## Credits
 
