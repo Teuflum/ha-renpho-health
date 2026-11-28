@@ -8,6 +8,12 @@
           "unit_system": "Unit system",
           "scan_interval": "Update interval (minutes)"
         },
+        "data_description": {
+          "email": "The email address you use to log into the Renpho Health app (the new blue-icon app, not the old orange-icon 'Renpho' app).",
+          "password": "Your Renpho Health app password. Stored locally on your Home Assistant instance and used only to authenticate with the Renpho cloud API.",
+          "unit_system": "Choose whether weight sensors display in pounds (lbs) or kilograms (kg). Non-weight metrics are unaffected.",
+          "scan_interval": "How often Home Assistant polls the Renpho cloud for new measurements. Shorter intervals show fresher data but may hit rate limits."
+        },
         "description": "Enter your Renpho Health app credentials.\n\nYour password is used to authenticate with the Renpho cloud API and is stored locally on your Home Assistant instance.",
         "title": "Renpho Health"
       }
@@ -27,6 +33,10 @@
         "data": {
           "unit_system": "Unit system",
           "scan_interval": "Update interval (minutes)"
+        },
+        "data_description": {
+          "unit_system": "Choose whether weight sensors display in pounds (lbs) or kilograms (kg). Non-weight metrics are unaffected.",
+          "scan_interval": "How often Home Assistant polls the Renpho cloud for new measurements. Shorter intervals show fresher data but may hit rate limits."
         },
         "description": "Configure Renpho Health options."
       }
