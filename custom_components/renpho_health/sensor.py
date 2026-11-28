@@ -15,7 +15,7 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import PERCENTAGE, UnitOfEnergy, UnitOfMass, UnitOfTime
+from homeassistant.const import PERCENTAGE, UnitOfMass
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
@@ -33,10 +33,10 @@ UNIT_MAP: dict[str, str] = {
     "lb": UnitOfMass.POUNDS,
     "%": PERCENTAGE,
     "kg/m²": "kg/m²",
-    "kcal/d": UnitOfEnergy.KILO_CALORIE_PER_DAY,
+    "kcal/d": "kcal/d",
     "bpm": "bpm",
     "level": "level",
-    "y": UnitOfTime.YEARS,
+    "y": "y",
 }
 
 
