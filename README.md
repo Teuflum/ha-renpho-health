@@ -76,13 +76,13 @@ Afterwards `/config/custom_components/renpho_health/manifest.json` must exist di
 | BMI | — | Body Mass Index |
 | Body Fat | % | Body fat percentage |
 | Body Water | % | Total body water percentage |
-| Muscle Mass | % | Skeletal muscle percentage |
-| Bone Mass | % | Bone mass percentage |
-| BMR | kcal/day | Basal Metabolic Rate |
+| Muscle Mass | kg | Skeletal muscle mass |
+| Bone Mass | kg | Bone mass |
+| BMR | kcal/d | Basal Metabolic Rate |
 | Visceral Fat | level | Visceral fat level |
 | Subcutaneous Fat | % | Subcutaneous fat percentage |
 | Protein | % | Protein percentage |
-| Body Age | years | Estimated body age |
+| Body Age | y | Estimated body age |
 | Lean Body Mass | kg | Lean body mass |
 | Fat Free Weight | kg | Fat-free body weight |
 | Heart Rate | bpm | Heart rate at measurement |

@@ -23,7 +23,7 @@ DEFAULT_UNIT_SYSTEM: Final = UNIT_IMPERIAL
 KG_TO_LB: Final = 2.20462262185
 
 # Metric keys that represent mass (kg) — these get converted to lbs in Imperial
-WEIGHT_KEYS: Final = {"weight", "sinew", "fatFreeWeight"}
+WEIGHT_KEYS: Final = {"weight", "sinew", "fatFreeWeight", "muscle", "bone"}
 
 # Metric definitions: (key, name, unit, device_class, state_class, icon)
 # Keys match the renpho-api response fields
@@ -32,13 +32,13 @@ METRICS: Final = [
     ("bmi", "BMI", None, None, "measurement", "mdi:human"),
     ("bodyfat", "Body Fat", "%", None, "measurement", "mdi:water-percent"),
     ("water", "Body Water", "%", None, "measurement", "mdi:water"),
-    ("muscle", "Muscle Mass", "%", None, "measurement", "mdi:arm-flex"),
-    ("bone", "Bone Mass", "%", None, "measurement", "mdi:bone"),
-    ("bmr", "BMR", "kcal/day", None, "measurement", "mdi:fire"),
+    ("muscle", "Muscle Mass", "kg", "weight", "measurement", "mdi:arm-flex"),
+    ("bone", "Bone Mass", "kg", "weight", "measurement", "mdi:bone"),
+    ("bmr", "BMR", "kcal/d", None, "measurement", "mdi:fire"),
     ("visfat", "Visceral Fat", None, None, "measurement", "mdi:human-greeting"),
     ("subfat", "Subcutaneous Fat", "%", None, "measurement", "mdi:water-percent"),
     ("protein", "Protein", "%", None, "measurement", "mdi:food-drumstick"),
-    ("bodyage", "Body Age", "years", None, "measurement", "mdi:calendar-account"),
+    ("bodyage", "Body Age", "y", None, "measurement", "mdi:calendar-account"),
     ("sinew", "Lean Body Mass", "kg", "weight", "measurement", "mdi:weight-lifter"),
     ("fatFreeWeight", "Fat Free Weight", "kg", "weight", "measurement", "mdi:weight"),
     ("heartRate", "Heart Rate", "bpm", None, "measurement", "mdi:heart-pulse"),
